@@ -2,10 +2,12 @@ import mongoose from 'mongoose';
 
 const connectDB = async () => {
     try {
-        const conn = await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/studebt_khabri');
+        console.log("MongoDB uri: ", process.env.MONGO_URI);
+        const conn = await mongoose.connect(process.env.MONGO_URI || '');
         console.log(`MongoDB Connected: ${conn.connection.host}`);
     } catch (error: any) {
-        console.error(`Error: ${error.message}`);
+        console.error("MongoDB Connection Error Details:", error);
+        console.error(`Error Message: ${error.message}`);
         process.exit(1);
     }
 };

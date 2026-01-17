@@ -1,14 +1,13 @@
+import 'dotenv/config';
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
 import connectDB from "./src/config/db";
 import authRoutes from "./src/routes/auth.route";
 import leadRoutes from "./src/routes/lead.route";
 
-dotenv.config();
-
 const app = express();
 const port = process.env.PORT || 8080;
+//console.log("MongoDB URI: ", process.env.MONGO_URI);
 
 // Connect to Database
 connectDB();
